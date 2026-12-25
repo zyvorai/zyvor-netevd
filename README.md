@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/social/netevd-banner-dark.png">
-  <img src="docs/social/netevd-banner-light.png" width="840" alt="netevd: kernel events, your scripts. Linux network events into drop-in hooks.">
-</picture>
+<img src="docs/assets/hero.svg" width="100%" alt="netevd: kernel events, your scripts. Linux network events into drop-in hooks.">
 
 [![CI](https://github.com/zyvorai/zyvor-netevd/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/zyvor-netevd/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zyvorai/zyvor-netevd?label=release&color=0071e3)](https://github.com/zyvorai/zyvor-netevd/releases)
