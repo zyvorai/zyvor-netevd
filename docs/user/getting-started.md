@@ -24,12 +24,17 @@ sudo systemctl enable --now netevd
 
 arm64 asset: `netevd-0.4.1-linux-arm64.tar.gz`.
 
-**Containers** (`ghcr.io/zyvorai/netevd`):
+**Containers.** Anonymous pulls of the images from `ghcr.io` are refused at present, so build locally:
 
-| Tag | Runtime |
-|-----|---------|
-| `latest`, `latest-alpine` | musl (Alpine 3.23), the default and the one scanned for vulnerabilities |
-| `latest-ubuntu` | glibc (Ubuntu 26.04); the base image has unpatched CVEs with no upstream fix yet |
+```bash
+git clone https://github.com/zyvorai/zyvor-netevd.git && cd zyvor-netevd
+docker build -f Dockerfile.alpine -t netevd .
+```
+
+| Dockerfile | Runtime |
+|------------|---------|
+| `Dockerfile.alpine` | musl (Alpine 3.23), the default and the one scanned for vulnerabilities |
+| `Dockerfile.ubuntu` | glibc (Ubuntu 26.04); the base image has unpatched CVEs with no upstream fix yet |
 
 **Remote host:**
 

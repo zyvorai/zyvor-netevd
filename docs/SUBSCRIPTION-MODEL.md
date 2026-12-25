@@ -1,6 +1,6 @@
 # netevd: support subscriptions
 
-netevd is source-available software. A commercial license is required to run it (sales@zyvor.dev); a 30-day trial key is how to evaluate.
+netevd is source-available software. It is free to evaluate for 60 days (no production use), and free for your own internal operations on up to 3 nodes, production included, under the [Free Use Addendum](../FREE-USE-ADDENDUM.md). Other use needs a commercial license (sales@zyvor.dev).
 
 Teams that want supported releases and defined response targets can buy an annual **support subscription** from Zyvor.
 
@@ -10,7 +10,7 @@ Teams that want supported releases and defined response targets can buy an annua
 | Supported | Standard plus priority queue and incident triage | Business hours, faster response |
 | Enterprise | Supported plus a named technical contact and 24x7 critical intake | One-hour initial response target for critical issues |
 
-Rates (one meter, no stacking): the Zyvor Support meter is per worker node per year and covers all Zyvor infrastructure software on a covered node; a commercial license is required to run the software.
+Rates (one meter, no stacking): the Zyvor Support meter is per worker node per year and covers all Zyvor infrastructure software on a covered node; running the software is free within the [Free Use Addendum](../FREE-USE-ADDENDUM.md), and needs a commercial license beyond it.
 
 | Tier | Rest of world (USD, excl. tax) | India (INR, incl. 18% GST) | Minimum |
 |------|-------------------------------|----------------------------|---------|

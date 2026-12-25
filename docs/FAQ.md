@@ -10,9 +10,11 @@ FAQ covers what that section doesn't.
 
 ## Licensing & cost
 
-**Do I need a license?** Yes. Running netevd requires a commercial license under the
-Zyvor Production Licence v2.0 (sales@zyvor.dev, https://zyvor.dev/buy; a 30-day
-trial key is how to evaluate).
+**Do I need a license?** Not for free use. The
+[Free Use Addendum](https://github.com/zyvorai/zyvor-netevd/blob/main/FREE-USE-ADDENDUM.md) lets you evaluate netevd for 60 days on any number
+of nodes (no production use), and run it for your own internal operations on up
+to 3 nodes, production included. Other use needs a commercial license under the
+Zyvor Production Licence v2.0 (sales@zyvor.dev, https://zyvor.dev/buy).
 See the README's [License](https://github.com/zyvorai/netevd#license) section.
 
 **What does the Enterprise license include?** See the
@@ -35,7 +37,7 @@ license (sales@zyvor.dev). Bugs are tracked via GitHub Issues.
 ## Production readiness
 
 **Is this production-ready?** The README's own License section already
-states that production use requires a commercial license, and `SECURITY.md`
+states that production use beyond 3 nodes requires a commercial license, and `SECURITY.md`
 documents a real defense-in-depth model (privilege drop, `CAP_NET_ADMIN`
 only, input validation, systemd hardening) plus an explicit "what netevd
 does NOT protect against" section — read that before deploying, since it's
@@ -45,7 +47,7 @@ root compromise).
 
 **What's the current version?** 0.4.1. Notes are in [`CHANGELOG.md`](https://github.com/zyvorai/netevd/blob/main/CHANGELOG.md) and [GitHub Releases](https://github.com/zyvorai/netevd/releases).
 
-**How do I install it on another machine?** Use the release tarball, a container (`ghcr.io/zyvorai/netevd:latest-ubuntu` is Ubuntu 26.04; `:latest-alpine` is musl), or `./scripts/deploy-remote.sh <host> [user]` from a checkout. The remote script installs the systemd unit and checks hooks with a `veth-netevd*` pair.
+**How do I install it on another machine?** Use the release tarball, a container you build locally (`Dockerfile.alpine` is musl, `Dockerfile.ubuntu` is Ubuntu 26.04; anonymous pulls from `ghcr.io` are refused), or `./scripts/deploy-remote.sh <host> [user]` from a checkout. The remote script installs the systemd unit and checks hooks with a `veth-netevd*` pair.
 
 ## Platform & compatibility
 
