@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796983970536,
+  "lastUpdate": 1798203226961,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -107,6 +107,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 832,
             "range": "± 12",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d82d62761c01c573f822c2c3c8c2440e658741dd",
+          "message": "fix(deps): update serde_json for RUSTSEC-2026-0649/0650/0659; replace yanked releases (#178)\n\nserde_json 1.0.154 -> 1.0.157, serde/serde_core/serde_derive 1.0.229 -> 1.0.230,\npin-project-lite 0.2.18 -> 0.2.19 (lockfile only).\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T17:07:19+05:30",
+          "tree_id": "171e745655c39a426db45aa137403200aa7e5ba2",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/d82d62761c01c573f822c2c3c8c2440e658741dd"
+        },
+        "date": 1798203226207,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 7,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 36,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 187721,
+            "range": "± 5508",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 344,
+            "range": "± 4",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 851,
+            "range": "± 14",
             "unit": "ns/iter"
           }
         ]
