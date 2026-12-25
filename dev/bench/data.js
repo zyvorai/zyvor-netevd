@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798203226961,
+  "lastUpdate": 1798209943534,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -161,6 +161,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 851,
             "range": "± 14",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fb40b52abd54f04b14c2f41ff92f1be2f775f7cc",
+          "message": "docs: fix the Free Use Addendum link that breaks the strict docs build (#181)\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T18:45:49+05:30",
+          "tree_id": "dd81931eb666c644bc0d83e1aa55251ded5fcae9",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/fb40b52abd54f04b14c2f41ff92f1be2f775f7cc"
+        },
+        "date": 1798209942764,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 4,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 30,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 142924,
+            "range": "± 8413",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 209,
+            "range": "± 2",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 523,
+            "range": "± 1",
             "unit": "ns/iter"
           }
         ]
