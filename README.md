@@ -10,8 +10,6 @@
 [![GHCR](https://img.shields.io/badge/GHCR-zyvorai%2Fnetevd-blue?logo=docker)](https://github.com/zyvorai/zyvor-netevd/pkgs/container/netevd)
 [![Rust](https://img.shields.io/badge/Rust-tokio%20%C2%B7%20netlink%20%C2%B7%20eBPF-000000?logo=rust)](Cargo.toml)
 
-[![Book a demo](https://img.shields.io/badge/Book_a_demo-0071e3?style=for-the-badge)](https://zyvor.dev/schedule?utm_source=github&utm_medium=netevd&utm_campaign=readme_hero)
-[![30-day PoC](https://img.shields.io/badge/30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=netevd&utm_campaign=readme_hero)
 [![Quickstart](https://img.shields.io/badge/Install_from_the_release_tarball-7d7aff?style=for-the-badge)](#quickstart)
 
 ![netevd — Linux network event daemon](docs/social/netevd-hero-dark.jpg)
@@ -290,7 +288,7 @@ cargo build && cargo test && cargo clippy -- -D warnings
 
 ## Support
 
-[Book a demo](https://zyvor.dev/schedule?utm_source=github&utm_medium=netevd&utm_campaign=readme_footer) · [30-day PoC](https://zyvor.dev/poc?utm_source=github&utm_medium=netevd&utm_campaign=readme_footer) · fallback: [sales@zyvor.dev](mailto:sales@zyvor.dev)
+[sales@zyvor.dev](mailto:sales@zyvor.dev)
 
 Maintained by **Susant Sahani** · [Zyvor AI Labs](https://zyvor.dev/?utm_source=github&utm_medium=netevd&utm_campaign=readme_footer). Issues: [Issues](https://github.com/zyvorai/zyvor-netevd/issues) · [SECURITY.md](SECURITY.md).
 
@@ -348,8 +346,6 @@ Report vulnerabilities per [SECURITY.md](SECURITY.md).
 
 ### Let the kernel run your network playbooks
 
-[![Book a demo](https://img.shields.io/badge/Book_a_demo-0071e3?style=for-the-badge)](https://zyvor.dev/schedule?utm_source=github&utm_medium=netevd&utm_campaign=readme_footer)
-[![30-day PoC](https://img.shields.io/badge/Start_a_30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=netevd&utm_campaign=readme_footer)
 [![Pricing](https://img.shields.io/badge/Pricing-1d1d1f?style=for-the-badge)](https://zyvor.dev/pricing?utm_source=github&utm_medium=netevd&utm_campaign=readme_footer)
 [![Contact sales](https://img.shields.io/badge/Contact_sales-7d7aff?style=for-the-badge)](mailto:sales@zyvor.dev?subject=netevd)
 [![Star on GitHub](https://img.shields.io/github/stars/zyvorai/zyvor-netevd?style=for-the-badge&logo=github&label=Star&color=2997ff)](https://github.com/zyvorai/zyvor-netevd)
