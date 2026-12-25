@@ -12,7 +12,7 @@ hero:
 | Logs | `journalctl -u netevd -f` |
 | REST | `api.bind_address` + `api.port` (default `127.0.0.1:9090`), including `GET /metrics` |
 | Metrics | Served on the API port (`http://127.0.0.1:9090/metrics`). `metrics.enabled` gates collection. |
-| Containers | `ghcr.io/zyvorai/netevd:latest-ubuntu` (Ubuntu 26.04) and `:latest-alpine` (Alpine 3.23) |
+| Containers | Build locally from `Dockerfile.alpine` (Alpine 3.23) or `Dockerfile.ubuntu` (Ubuntu 26.04); anonymous pulls from `ghcr.io` are refused |
 | Remote install | `./scripts/deploy-remote.sh <host> [user]` — builds on the host and checks a `veth-netevd*` pair |
 | Backend | `system.backend`: `systemd-networkd` · `NetworkManager` · `dhclient` |
 | Privilege | Drops to `netevd` user; retains `CAP_NET_ADMIN`; hooks inherit no caps |

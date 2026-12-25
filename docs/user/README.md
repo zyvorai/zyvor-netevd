@@ -39,7 +39,7 @@ Output lands in [`pdf/`](pdf/):
   eBPF       →  cargo build --features ebpf  (see ebpf.md)
   REST/API   →  :9090  (default bind 127.0.0.1), including /metrics
   Unit       →  netevd.service (+ optional netevd-ebpf.conf drop-in)
-  Images     →  ghcr.io/zyvorai/netevd:latest-ubuntu (Ubuntu 26.04), :latest-alpine
+  Images     →  build locally: Dockerfile.alpine or Dockerfile.ubuntu (Ubuntu 26.04)
   Remote     →  ./scripts/deploy-remote.sh <host> [user]
   CLI        →  netevd status | list | show | events | validate | reload
 ```
