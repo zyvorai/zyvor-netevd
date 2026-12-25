@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798209943534,
+  "lastUpdate": 1798211682303,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -215,6 +215,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 523,
             "range": "± 1",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b85546a9a0fa7546584214683c689071ac07a67f",
+          "message": "Use the current Zyvor logo on the share cards (#183)\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T19:59:57+05:30",
+          "tree_id": "fef65be20a523a82dba00991450fa7e6cf0e62e8",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/b85546a9a0fa7546584214683c689071ac07a67f"
+        },
+        "date": 1798211681661,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 5,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 28,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 153254,
+            "range": "± 466",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 275,
+            "range": "± 5",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 649,
+            "range": "± 3",
             "unit": "ns/iter"
           }
         ]
