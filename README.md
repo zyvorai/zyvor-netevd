@@ -10,6 +10,8 @@
 
 </div>
 
+<p align="center"><b>When the network changes, your script runs.</b></p>
+
 ![Kernel in; hooks, routes and metrics out: NetworkState, hook directories, policy routing, REST and Prometheus](docs/ux/readme-how-it-works.jpg)
 
 A small Linux daemon that turns network events into drop-in hook scripts. netevd listens to netlink (and opt-in eBPF) across systemd-networkd, NetworkManager and dhclient, runs your `/etc/netevd/<event>.d/` scripts, fixes multi-homed return paths with automatic policy routing, and exposes a REST API and Prometheus metrics.
@@ -38,14 +40,54 @@ When the interface becomes fully routable, that script runs. `netevd explain rou
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Hook directories** | Carrier, routable, link, address and more, with `$LINK`, `$STATE`, `$ADDRESSES` and `$JSON`. [Contract](docs/hooks-contract.md) |
-| **Three backends** | One contract for systemd-networkd, NetworkManager and dhclient, over netlink with no polling. |
-| **Policy routing** | Per-interface tables and rules for the interfaces you list, removed when addresses leave. [Guide](docs/guide.md#policy-routing) |
-| **Observe-only eBPF** | Opt-in packet drops, TCP retransmits and resets as hooks. No deny, DNS/SNI or process attribution. |
-| **REST and metrics** | Status, events, a live stream, health and Prometheus on `:9090`; loopback by default, optional token and TLS. |
-| **Operator tools** | `netevd check-config`, `explain` and `trigger`. [Hardening](docs/hardening.md) |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Hook directories**
+
+Carrier, routable, link, address and more, with `$LINK`, `$STATE`, `$ADDRESSES` and `$JSON`. [Contract](docs/hooks-contract.md)
+
+</td>
+<td width="33%" valign="top">
+
+**Three backends**
+
+One contract for systemd-networkd, NetworkManager and dhclient, over netlink with no polling.
+
+</td>
+<td width="33%" valign="top">
+
+**Policy routing**
+
+Per-interface tables and rules for the interfaces you list, removed when addresses leave. [Guide](docs/guide.md#policy-routing)
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Observe-only eBPF**
+
+Opt-in packet drops, TCP retransmits and resets as hooks. No deny, DNS/SNI or process attribution.
+
+</td>
+<td width="33%" valign="top">
+
+**REST and metrics**
+
+Status, events, a live stream, health and Prometheus on `:9090`; loopback by default, optional token and TLS.
+
+</td>
+<td width="33%" valign="top">
+
+**Operator tools**
+
+`netevd check-config`, `explain` and `trigger`. [Hardening](docs/hardening.md)
+
+</td>
+</tr>
+</table>
 
 ## Maturity
 
