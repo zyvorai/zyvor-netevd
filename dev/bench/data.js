@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798211682303,
+  "lastUpdate": 1798237223684,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -269,6 +269,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 649,
             "range": "± 3",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "86671da3d5cef66f7fe17fa8bdf01f78ee49888d",
+          "message": "chore: bring CI actions and dependencies up to date (#184)\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T02:14:21+05:30",
+          "tree_id": "45090ba7e179aadd45a2011a117f7e3129fadb9f",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/86671da3d5cef66f7fe17fa8bdf01f78ee49888d"
+        },
+        "date": 1798237222972,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 7,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 29,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 186231,
+            "range": "± 680",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 349,
+            "range": "± 6",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 807,
+            "range": "± 8",
             "unit": "ns/iter"
           }
         ]
