@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798237223684,
+  "lastUpdate": 1798399466001,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -323,6 +323,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 807,
             "range": "± 8",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3f517c0d7dfdce5674b79a997a7567179aa19f58",
+          "message": "chore(deps): Bump netlink-packet-core from 0.9.0 to 1.0.0 (#165)\n\nBumps [netlink-packet-core](https://github.com/rust-netlink/netlink-packet-core) from 0.9.0 to 1.0.0.\n- [Release notes](https://github.com/rust-netlink/netlink-packet-core/releases)\n- [Changelog](https://github.com/rust-netlink/netlink-packet-core/blob/main/CHANGELOG)\n- [Commits](https://github.com/rust-netlink/netlink-packet-core/compare/v0.9.0...v1.0.0)\n\n---\nupdated-dependencies:\n- dependency-name: netlink-packet-core\n  dependency-version: 1.0.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-28T00:44:10+05:30",
+          "tree_id": "027179b9bd6a08fcc2a66e937f3049ec339b6f59",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/3f517c0d7dfdce5674b79a997a7567179aa19f58"
+        },
+        "date": 1798399465188,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 5,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 30,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 136201,
+            "range": "± 507",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 205,
+            "range": "± 1",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 540,
+            "range": "± 2",
             "unit": "ns/iter"
           }
         ]
