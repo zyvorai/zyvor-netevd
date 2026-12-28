@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798399466001,
+  "lastUpdate": 1798422166976,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -377,6 +377,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 540,
             "range": "± 2",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d84b7b143ca4a2024d49e23f3f527e2e254cef1e",
+          "message": "fix(deps): require zbus 6.9 (RUSTSEC-2026-0724) (#185)\n\nA message with an unknown header field could cut netevd off from D-Bus.\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T07:08:26+05:30",
+          "tree_id": "9ab554735436fb8155ce9b593903f29937aaad8b",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/d84b7b143ca4a2024d49e23f3f527e2e254cef1e"
+        },
+        "date": 1798422166128,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 6,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 41,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 167337,
+            "range": "± 5645",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 267,
+            "range": "± 2",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 677,
+            "range": "± 5",
             "unit": "ns/iter"
           }
         ]
