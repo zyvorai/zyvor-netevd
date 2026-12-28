@@ -44,7 +44,7 @@ netlink-sys = "0.9"
 netlink-proto = "0.14"
 
 # DBus
-zbus = { version = "6.5", features = ["tokio"] }
+zbus = { version = "6.9", features = ["tokio"] }
 
 # Configuration
 serde = { version = "1.0", features = ["derive"] }
