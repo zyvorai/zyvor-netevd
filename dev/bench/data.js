@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798422166976,
+  "lastUpdate": 1798731303570,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -431,6 +431,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 677,
             "range": "± 5",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1cb0e4ba70e3eb76ad400b381f391e1f4e289d5c",
+          "message": "docs: rebuild the user PDFs; the install tarball link was 404 (#188)\n\nThe HTML and PDF were built from older sources. The PDF builder now drops\nsite front matter instead of printing it as headings. It was run without the\npage-index generators, which would have removed hand-written entries.\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T19:18:32+05:30",
+          "tree_id": "49b346193961ccf0f4eaea5b7c0534128e0b6015",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/1cb0e4ba70e3eb76ad400b381f391e1f4e289d5c"
+        },
+        "date": 1798731302875,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 4,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 34,
+            "range": "± 1",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 128581,
+            "range": "± 1531",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 206,
+            "range": "± 3",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 514,
+            "range": "± 15",
             "unit": "ns/iter"
           }
         ]
