@@ -181,7 +181,8 @@ const books = [
 const indexLines = [`# ${PRODUCT} user PDFs`, '', `Generated: ${new Date().toISOString().slice(0, 10)}`, '', 'Rebuild: `node scripts/user-docs/build-user-pdfs.mjs`', '']
 for (const book of books) {
   const parts = book.sources.filter((p) => existsSync(p)).map((p, i) => {
-    const raw = readFileSync(p, 'utf8')
+    // drop the site front matter: it is not text
+    const raw = readFileSync(p, 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, '')
     if (book.demote) return demoteHeadings(raw)
     return i === 0 ? raw : stripFirstH1(raw)
   })
