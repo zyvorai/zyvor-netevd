@@ -24,9 +24,9 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 <section class="cover"><div class="kicker">ZyvorAI Labs · User Documentation</div>
 <h1>net<span>evd</span></h1>
 <div class="sub">User Documentation Overview</div>
-<div class="badge">2026-08-29</div>
+<div class="badge">2026-12-31</div>
 <div class="foot">zyvor.dev · Confidential — for licensed users</div></section>
-<main><p><strong>netevd</strong> is a Netlink-first Linux network event daemon (Rust). It watches carrier, address, route, and manager state — then runs your scripts with rich context. It also maintains per-interface policy routing on multi-homed hosts and exposes REST + Prometheus on <code>:9090</code> / <code>:9091</code>.</p>
+<main><p><strong>netevd</strong> is a Netlink-first Linux network event daemon (Rust). It watches carrier, address, route, and manager state — then runs your scripts with rich context. Opt-in <strong>observe-only eBPF</strong> adds packet drops, TCP retransmits, and TCP resets into the same hook directories. It also maintains per-interface policy routing on multi-homed hosts and exposes REST and Prometheus on <code>:9090</code> (<code>/metrics</code> is on that same server).</p>
 <table>
 <thead>
 <tr>
@@ -41,6 +41,10 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 <tr>
 <td>Orient around hooks / CLI / API</td>
 <td><a href="using-the-dashboard.md">Using the operator surfaces</a></td>
+</tr>
+<tr>
+<td>Observe-only eBPF (drops / TCP)</td>
+<td><a href="ebpf.md">eBPF guide</a> · <a href="ebpf-ringbuf.md">ringbuf drain</a></td>
 </tr>
 <tr>
 <td>Screen-by-screen / command guides</td>
@@ -71,11 +75,13 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 <li><code>netevd-Admin-Basics.pdf</code></li>
 </ul>
 <h2>Product at a glance</h2>
-<pre><code class="language-text">  Hooks      →  /etc/netevd/{carrier,routable,routes,…}.d/
+<pre><code class="language-text">  Hooks      →  /etc/netevd/{carrier,routable,routes,drops,…}.d/
   Config     →  /etc/netevd/netevd.yaml
-  REST/API   →  :9090  (default bind 127.0.0.1)
-  Metrics    →  :9091
-  Unit       →  netevd.service
+  eBPF       →  cargo build --features ebpf  (see ebpf.md)
+  REST/API   →  :9090  (default bind 127.0.0.1), including /metrics
+  Unit       →  netevd.service (+ optional netevd-ebpf.conf drop-in)
+  Images     →  build locally: Dockerfile.alpine or Dockerfile.ubuntu (Ubuntu 26.04)
+  Remote     →  ./scripts/deploy-remote.sh &lt;host&gt; [user]
   CLI        →  netevd status | list | show | events | validate | reload
 </code></pre>
 <h2>Operate from CLI</h2>
@@ -84,7 +90,7 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 <li>Validate config: <code>netevd validate</code></li>
 <li>Inspect live state: <code>netevd status &amp;&amp; netevd list interfaces</code></li>
 <li>Watch events during a link test: <code>netevd events -f -i eth0</code></li>
-<li>Fleet scrape: point Prometheus at <code>http://&lt;host&gt;:9091/metrics</code></li>
+<li>Fleet scrape: point Prometheus at <code>http://&lt;host&gt;:9090/metrics</code></li>
 </ol>
 <p>Never publish lab IPs in runbooks — use <code>&lt;host&gt;</code> for remote targets.</p>
 <hr>

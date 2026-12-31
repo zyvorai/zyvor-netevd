@@ -24,7 +24,7 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 <section class="cover"><div class="kicker">ZyvorAI Labs · User Documentation</div>
 <h1>net<span>evd</span></h1>
 <div class="sub">Admin Basics</div>
-<div class="badge">2026-08-29</div>
+<div class="badge">2026-12-31</div>
 <div class="foot">zyvor.dev · Confidential — for licensed users</div></section>
 <main><table>
 <thead>
@@ -39,7 +39,7 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 </tr>
 <tr>
 <td>Hooks</td>
-<td><code>/etc/netevd/{carrier,no-carrier,configured,degraded,routable,activated,disconnected,manager,routes}.d/</code></td>
+<td><code>/etc/netevd/{carrier,no-carrier,configured,degraded,routable,activated,disconnected,manager,routes,address-added,address-removed,link-added,link-removed,mtu}.d/</code></td>
 </tr>
 <tr>
 <td>Unit</td>
@@ -51,11 +51,19 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 </tr>
 <tr>
 <td>REST</td>
-<td><code>api.bind_address</code> + <code>api.port</code> (default <code>127.0.0.1:9090</code>)</td>
+<td><code>api.bind_address</code> + <code>api.port</code> (default <code>127.0.0.1:9090</code>), including <code>GET /metrics</code></td>
 </tr>
 <tr>
 <td>Metrics</td>
-<td><code>metrics.port</code> (default <code>9091</code>)</td>
+<td>Served on the API port (<code>http://127.0.0.1:9090/metrics</code>). <code>metrics.enabled</code> gates collection.</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>Build locally from <code>Dockerfile.alpine</code> (Alpine 3.23) or <code>Dockerfile.ubuntu</code> (Ubuntu 26.04); anonymous pulls from <code>ghcr.io</code> are refused</td>
+</tr>
+<tr>
+<td>Remote install</td>
+<td><code>./scripts/deploy-remote.sh &lt;host&gt; [user]</code> — builds on the host and checks a <code>veth-netevd*</code> pair</td>
 </tr>
 <tr>
 <td>Backend</td>
@@ -126,7 +134,7 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 <li><strong>Live debug:</strong> <code>netevd events -f</code> + <code>journalctl -u netevd -f</code></li>
 <li><strong>Policy routing:</strong> <code>netevd list rules</code> and <code>ip rule list</code></li>
 <li><strong>Remote API (tunnel):</strong> <code>ssh -L 9090:127.0.0.1:9090 root@&lt;host&gt;</code> then <code>curl http://127.0.0.1:9090/health</code></li>
-<li><strong>Metrics scrape:</strong> <code>curl http://&lt;host&gt;:9091/metrics | grep netevd_info</code></li>
+<li><strong>Metrics scrape:</strong> <code>curl http://127.0.0.1:9090/metrics | grep netevd_info</code></li>
 </ol>
 <p>Use <code>&lt;host&gt;</code> in runbooks — never hard-code lab IPs.</p>
 <h2>Support</h2>

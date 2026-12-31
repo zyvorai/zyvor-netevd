@@ -24,7 +24,7 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 <section class="cover"><div class="kicker">ZyvorAI Labs · User Documentation</div>
 <h1>net<span>evd</span></h1>
 <div class="sub">Getting Started</div>
-<div class="badge">2026-08-29</div>
+<div class="badge">2026-12-31</div>
 <div class="foot">zyvor.dev · Confidential — for licensed users</div></section>
 <main><h2>Prerequisites</h2>
 <ul>
@@ -35,11 +35,36 @@ hr{border:none;border-top:1px solid #e5e7eb;margin:1.2em 0}
 </ul>
 <h2>1. Install</h2>
 <p><strong>Release tarball (recommended):</strong></p>
-<pre><code class="language-bash">curl -LO https://github.com/zyvorai/netevd/releases/latest/download/netevd-linux-amd64.tar.gz
+<pre><code class="language-bash">curl -LO https://github.com/zyvorai/netevd/releases/download/v0.4.1/netevd-0.4.1-linux-amd64.tar.gz
 tar xzf netevd-*-linux-amd64.tar.gz &amp;&amp; cd netevd-*-linux-amd64
 sudo ./install.sh
 sudo systemctl enable --now netevd
 </code></pre>
+<p>arm64 asset: <code>netevd-0.4.1-linux-arm64.tar.gz</code>.</p>
+<p><strong>Containers.</strong> Anonymous pulls of the images from <code>ghcr.io</code> are refused at present, so build locally:</p>
+<pre><code class="language-bash">git clone https://github.com/zyvorai/zyvor-netevd.git &amp;&amp; cd zyvor-netevd
+docker build -f Dockerfile.alpine -t netevd .
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Dockerfile</th>
+<th>Runtime</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Dockerfile.alpine</code></td>
+<td>musl (Alpine 3.23), the default and the one scanned for vulnerabilities</td>
+</tr>
+<tr>
+<td><code>Dockerfile.ubuntu</code></td>
+<td>glibc (Ubuntu 26.04); the base image has unpatched CVEs with no upstream fix yet</td>
+</tr>
+</tbody></table>
+<p><strong>Remote host:</strong></p>
+<pre><code class="language-bash">./scripts/deploy-remote.sh &lt;host&gt; [user]
+</code></pre>
+<p>That builds on the target, installs <code>netevd.service</code>, and checks hooks with a <code>veth-netevd*</code> pair. The lab config matches only that pair.</p>
 <p><strong>From source:</strong></p>
 <pre><code class="language-bash">git clone https://github.com/zyvorai/netevd.git &amp;&amp; cd netevd
 cargo build --release
@@ -106,7 +131,7 @@ curl -sf http://127.0.0.1:9090/health | jq .
                               │
               ┌───────────────┼───────────────┐
               ▼               ▼               ▼
-           hooks.d/*      REST :9090     metrics :9091
+           hooks.d/*      REST + /metrics :9090
               │               │
               ▼               ▼
          your scripts     netevd status/list/events
@@ -136,8 +161,8 @@ curl -sf http://127.0.0.1:9090/health | jq .
 <td>Daemon + hook exit logs</td>
 </tr>
 <tr>
-<td><code>:9090</code> / <code>:9091</code></td>
-<td>Automation scrape / status on <code>&lt;host&gt;</code></td>
+<td><code>:9090</code></td>
+<td>Status, events, and Prometheus <code>/metrics</code> on <code>&lt;host&gt;</code></td>
 </tr>
 </tbody></table>
 <h2>Operate from CLI</h2>
@@ -146,7 +171,7 @@ curl -sf http://127.0.0.1:9090/health | jq .
 <li><strong>Validate:</strong> <code>netevd validate -c /etc/netevd/netevd.yaml</code></li>
 <li><strong>Observe:</strong> <code>netevd events -f</code> while bouncing a link (<code>ip link set eth0 down/up</code>).</li>
 <li><strong>Inspect state:</strong> <code>netevd list interfaces</code>, <code>netevd list rules</code>, <code>netevd status -f json</code>.</li>
-<li><strong>Fleet:</strong> scrape <code>http://&lt;host&gt;:9091/metrics</code> or curl <code>http://&lt;host&gt;:9090/api/v1/status</code> over SSH tunnel.</li>
+<li><strong>Fleet:</strong> scrape <code>http://&lt;host&gt;:9090/metrics</code> or curl <code>http://&lt;host&gt;:9090/api/v1/status</code> over an SSH tunnel.</li>
 </ol>
 <h2>Tips</h2>
 <ol>
@@ -179,7 +204,7 @@ journalctl -u netevd -n 20 --no-pager
 sudo systemctl restart netevd
 netevd list rules
 ip rule list
-ip route show table $((200 + $(cat /sys/class/net/eth1/ifindex)))
+ip route show table $((1000 + $(cat /sys/class/net/eth1/ifindex)))
 </code></pre>
 <p>Traffic sourced from an address on <code>eth1</code> should leave via <code>eth1</code>&#39;s gateway.</p>
 <h2>C. Watch events live</h2>
@@ -190,7 +215,7 @@ netevd events -f -i eth0 -t routable
 <h2>D. Fleet observability</h2>
 <ol>
 <li>Set <code>api.bind_address: &quot;0.0.0.0&quot;</code> only on trusted management networks (or scrape via SSH tunnel).</li>
-<li>Point Prometheus at <code>http://&lt;host&gt;:9091/metrics</code> and/or REST <code>http://&lt;host&gt;:9090/api/v1/status</code>.</li>
+<li>Point Prometheus at <code>http://&lt;host&gt;:9090/metrics</code> and REST <code>http://&lt;host&gt;:9090/api/v1/status</code>.</li>
 <li>Alert when <code>netevd_script_executions_total</code> goes quiet (daemon likely down).</li>
 </ol>
 <h2>E. Safe change window</h2>
@@ -206,6 +231,11 @@ netevd status
 <pre><code class="language-bash">netevd validate &amp;&amp; sudo systemctl restart netevd
 netevd events -f   # confirm docker events no longer dispatch hooks
 </code></pre>
+<h2>G. Veth hook check</h2>
+<p>From a checkout, on a host that should not hook every existing veth:</p>
+<pre><code class="language-bash">./scripts/deploy-remote.sh &lt;host&gt; [user]
+</code></pre>
+<p>The script installs netevd with a config that matches only <code>veth-netevd*</code>, creates that pair (peer in a network namespace), and checks <code>link-added</code> and <code>address-added</code> hooks. Same-host ping between two veth ends is not a valid check on hosts that filter local ICMP; the script pings across the namespace boundary.</p>
 <h2>Operate from CLI</h2>
-<p>Every workflow above is CLI-first: hooks in <code>/etc/netevd/</code>, validation via <code>netevd validate</code>, observation via <code>netevd events</code> and <code>journalctl</code>, fleet checks via curl to <code>&lt;host&gt;:9090</code> / <code>:9091</code>. See <a href="pages/README.md">Page-by-page guides</a> for command-level detail per surface.</p>
+<p>Every workflow above is CLI-first: hooks in <code>/etc/netevd/</code>, validation via <code>netevd validate</code>, observation via <code>netevd events</code> and <code>journalctl</code>, fleet checks via curl to <code>&lt;host&gt;:9090</code>. See <a href="pages/README.md">Page-by-page guides</a> for command-level detail per surface.</p>
 </main></body></html>
