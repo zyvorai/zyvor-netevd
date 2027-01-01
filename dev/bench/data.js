@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798800543183,
+  "lastUpdate": 1798840989463,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -647,6 +647,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 695,
             "range": "± 28",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1d302a39bc5e3aaf77d43cb7250774ac42bd0046",
+          "message": "chore: update copyright year to 2027\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T23:07:59+05:30",
+          "tree_id": "9d218f2e14a2151b2abfd798cbffc05a922344e5",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/1d302a39bc5e3aaf77d43cb7250774ac42bd0046"
+        },
+        "date": 1798840988553,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 4,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 21,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 115275,
+            "range": "± 4563",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 199,
+            "range": "± 13",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 466,
+            "range": "± 23",
             "unit": "ns/iter"
           }
         ]
