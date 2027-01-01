@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798731303570,
+  "lastUpdate": 1798790802470,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -485,6 +485,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 514,
             "range": "± 15",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a499e2c479d3e3f48210c03413e7dfb70dbb50c8",
+          "message": "chore(deps): Bump tokio from 1.55.0 to 1.55.1 (#186)\n\nBumps [tokio](https://github.com/tokio-rs/tokio) from 1.55.0 to 1.55.1.\n- [Release notes](https://github.com/tokio-rs/tokio/releases)\n- [Commits](https://github.com/tokio-rs/tokio/compare/tokio-1.55.0...tokio-1.55.1)\n\n---\nupdated-dependencies:\n- dependency-name: tokio\n  dependency-version: 1.55.1\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2027-01-01T13:10:38+05:30",
+          "tree_id": "c27c390f7e0c0ba0c9d6a2fe6c6c83d90e227bd2",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/a499e2c479d3e3f48210c03413e7dfb70dbb50c8"
+        },
+        "date": 1798790802052,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 5,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 30,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 135413,
+            "range": "± 6846",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 222,
+            "range": "± 1",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 555,
+            "range": "± 2",
             "unit": "ns/iter"
           }
         ]
