@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798790831842,
+  "lastUpdate": 1798800543183,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -593,6 +593,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 829,
             "range": "± 11",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ssahani@gmail.com",
+            "name": "Susant Sahani",
+            "username": "ssahani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f2bec779e367c6056c5b580fcfba53fa1db0d6d4",
+          "message": "fix(deps): update zbus to 6.12.0 for RUSTSEC-2026-0740 (#189)\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T15:13:52+05:30",
+          "tree_id": "ffdf20cbd3850bd1b887f6bfccdea94725eada11",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/f2bec779e367c6056c5b580fcfba53fa1db0d6d4"
+        },
+        "date": 1798800542560,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 7,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 31,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 167801,
+            "range": "± 6030",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 292,
+            "range": "± 8",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 695,
+            "range": "± 28",
             "unit": "ns/iter"
           }
         ]
