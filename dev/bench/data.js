@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798790802470,
+  "lastUpdate": 1798790831842,
   "repoUrl": "https://github.com/zyvorai/zyvor-netevd",
   "entries": {
     "Rust Benchmarks": [
@@ -539,6 +539,60 @@ window.BENCHMARK_DATA = {
             "name": "hook_event_to_env",
             "value": 555,
             "range": "± 2",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "095188fbf9714e4c1847a2a62654ae125dc384d9",
+          "message": "chore(deps): Bump thiserror from 2.0.24 to 2.0.27 (#187)\n\nBumps [thiserror](https://github.com/dtolnay/thiserror) from 2.0.24 to 2.0.27.\n- [Release notes](https://github.com/dtolnay/thiserror/releases)\n- [Commits](https://github.com/dtolnay/thiserror/compare/2.0.24...2.0.27)\n\n---\nupdated-dependencies:\n- dependency-name: thiserror\n  dependency-version: 2.0.27\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2027-01-01T13:10:48+05:30",
+          "tree_id": "cfa42f36da94a5351dcf2b9b2fa4087ce940ed49",
+          "url": "https://github.com/zyvorai/zyvor-netevd/commit/095188fbf9714e4c1847a2a62654ae125dc384d9"
+        },
+        "date": 1798790831045,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "validate_interface_name",
+            "value": 7,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sanitize_env_value",
+            "value": 30,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interface_selector_allows",
+            "value": 190455,
+            "range": "± 3316",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_json",
+            "value": 357,
+            "range": "± 17",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "hook_event_to_env",
+            "value": 829,
+            "range": "± 11",
             "unit": "ns/iter"
           }
         ]
